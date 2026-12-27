@@ -74,3 +74,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.error {
+  margin: 0 0 16px;
+  color: #b02a37;
+}

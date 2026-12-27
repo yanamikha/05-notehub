@@ -1,8 +1,13 @@
 import { useCallback, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useDebouncedCallback } from "use-debounce";
 import type { CreateNoteData } from "../../types/note";
-import { createNote, deleteNote, fetchNotes } from "../../services/noteService";
+import { createNote, fetchNotes } from "../../services/noteService";
 import Modal from "../Modal/Modal";
 import NoteForm from "../NoteForm/NoteForm";
 import NoteList from "../NoteList/NoteList";
@@ -31,17 +36,11 @@ export default function App() {
   const notesQuery = useQuery({
     queryKey: ["notes", page, search],
     queryFn: () => fetchNotes({ page, perPage: NOTES_PER_PAGE, search }),
+    placeholderData: keepPreviousData,
   });
 
   const createMutation = useMutation({
     mutationFn: createNote,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["notes"] });
-    },
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: deleteNote,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["notes"] });
     },
@@ -58,17 +57,11 @@ export default function App() {
     }
   };
 
-  const handleDeleteNote = (id: string): void => {
-    deleteMutation.mutate(id);
-  };
-
   const notes = notesQuery.data?.notes ?? [];
   const totalPages = notesQuery.data?.totalPages ?? 0;
   const errorMessage = notesQuery.error
     ? getErrorMessage(notesQuery.error)
-    : deleteMutation.error
-      ? getErrorMessage(deleteMutation.error)
-      : null;
+    : null;
   const createError = createMutation.error
     ? getErrorMessage(createMutation.error)
     : null;
@@ -113,9 +106,7 @@ export default function App() {
           {search ? "No notes match your search." : "No notes yet."}
         </p>
       )}
-      {notes.length > 0 && (
-        <NoteList notes={notes} onDelete={handleDeleteNote} />
-      )}
+      {notes.length > 0 && <NoteList notes={notes} />}
 
       {isModalOpen && (
         <Modal onClose={handleCloseModal}>
