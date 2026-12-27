@@ -1,0 +1,103 @@
+.app {
+  width: 90%;
+  max-width: 1280px;
+  margin: 0px auto;
+  padding: 0 16px 16px;
+}
+
+.toolbar {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.button {
+  padding: 6px 12px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #0d6efd;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: #0b5ed7;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #18212b;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brandMark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: #0d6efd;
+  color: #fff;
+  font-size: 18px;
+}
+
+.status,
+.errorMessage {
+  margin: 28px 0;
+  text-align: center;
+  color: #59636e;
+}
+
+.errorMessage {
+  color: #b02a37;
+}
+
+.modalTitle {
+  margin: 0 0 20px;
+  color: #212529;
+  font-size: 22px;
+}
+
+@media (max-width: 760px) {
+  .toolbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .toolbar > :global(ul) {
+    order: 4;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    width: 100%;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .toolbar > :global(input) {
+    order: 3;
+    max-width: none;
+    width: 100%;
+  }
+
+  .button {
+    font-size: 14px;
+  }
+}
